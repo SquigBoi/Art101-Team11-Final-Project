@@ -3,6 +3,7 @@ let draggedId = "";
 // Change this ID to choose which item matches.
 let expectedItemId = "";
 //keep track of the bowl's contents
+
 let mixingbowl = {}
 
 // Run this function when dragging starts on an .item element.
@@ -37,7 +38,12 @@ $("#target").on("drop", function (event) {
     }
     // Reads and catalogues the stored materials (edit later to properly store tags)
     $("#result").text("You've added " + draggedId + " to the mix!");
-    
+
+    if (mixingbowl[draggedId]){
+        mixingbowl[draggedId] = mixingbowl[draggedId] + 1
+    } else {
+        mixingbowl[draggedId] = 1
+    }
 });
 
 // Clear the saved ID and highlight after a drop or canceled drag.
@@ -45,3 +51,21 @@ $(".item").on("dragend", function () {
     draggedId = "";
     $("#target").removeClass("drag-over");
 });
+
+
+
+
+//Bowl scripts
+$("#EmptyButton").click(function(){
+    console.log("The mixing bowl has been emptied!")
+    mixingbowl = {}
+})
+
+$("#MixButton").click(function(){
+    console.log("The ingredients have been mixed!")
+    mixingbowl = {}
+})
+
+$("#Test").click(function(){
+    console.log(mixingbowl)
+})

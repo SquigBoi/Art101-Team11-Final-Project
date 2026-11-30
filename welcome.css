@@ -1,0 +1,55 @@
+body {
+    background: #ffb3e8;
+    padding: 50px;
+    border-style: dashed;
+    border-color: #5f3100;
+}
+h1{
+  text-align: center;
+    color: #9b359b;
+    background: rgb(253, 255, 198)
+    
+}
+
+.top-section {
+    display: flex;
+    gap: 30px;
+    align-items: center;
+    margin-left: auto;
+    margin-right: auto;
+    text-align: center;
+    align-items: center;
+   
+}
+
+
+#welcome {
+    background-color: bisque;
+    padding: 20px;
+      border-left: 6px solid #ff60d7;
+    flex: 2;
+    align-items: center;
+     text-align: center;
+}
+p{
+    align-items: flex-start;
+    color: #94556f;
+    text-align: center;
+}
+
+#button{
+    text-align: center;
+}
+
+.bottom-section{
+    width: 5%
+    ;
+
+}
+
+IMG{
+    display:block;
+    margin-left: auto;
+    margin-right:auto;
+    width: 400px;
+}

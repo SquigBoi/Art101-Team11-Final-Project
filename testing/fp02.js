@@ -122,7 +122,7 @@ $("#Test").click(function(){
     console.log(mixingbowl)
 })
 
-//
+//Clickable oven. If the oven is clicked, it checks of the bowl is filled/empty, and gives the user a warning message before returning and ending the script. If the bowl is mixed, the text changes and the baking process begins.
 $("#oven").click(function(){
     if (bowlStatus == "empty" || bowlStatus == "filled"){
         $("#ovenResult").text("Add mixed ingredients to your bowl first!");

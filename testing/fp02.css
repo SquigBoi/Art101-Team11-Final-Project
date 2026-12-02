@@ -2,7 +2,7 @@ body {
     margin: 24px;
     font-family: Arial, sans-serif;
     color: #333;
-    background: white;
+    background: rgb(255, 236, 141);
 }
 
 p { line-height: 1.5; }

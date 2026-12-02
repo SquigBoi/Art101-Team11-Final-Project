@@ -70,6 +70,10 @@ $("#target").on("drop", function (event) {
     } else {
         mixingbowl[draggedId] = 1
     }
+
+    for (let ingredient in mixingbowl) {
+        console.log('Item: ')
+    }
 });
 
 // Clear the saved ID and highlight after a drop or canceled drag.

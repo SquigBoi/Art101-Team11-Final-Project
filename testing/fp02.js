@@ -129,21 +129,16 @@ $("#oven").click(function(){
         return;
     }
 
-    $("#ovenResult").text("The oven started up!");
-
     let radNum = Math.floor(Math.random()*10)+1;
     prompt(mathProblems[radNum].m)
 
-    if (prompt = mathProblems[radNum].answer){
+    let promptAnswer = mathProblems[radNum].answer
+
+    if (prompt == promptAnswer){
         $("#ovenResult").text("The cake is well baked!");
         return;
-    }
-     if (prompt > mathProblems[radNum].answer){
-        $("#ovenResult").text("You burnt it!");
-        return;
-    }
-     if (prompt < mathProblems[radNum].answer){
-        $("#ovenResult").text("It's F*^@*&$ raw!");
+    } else {
+        $("#ovenResult").text("BAD CAKE");
         return;
     }
 })

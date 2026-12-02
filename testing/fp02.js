@@ -4,6 +4,23 @@ let draggedId = "";
 let expectedItemId = "";
 //keep track of the bowl's contents
 let mixingbowl = {}
+//Keep track of the bowl statuses -> Empty, Filled, Mixed
+let bowlStatus = "empty"
+//This keeps track of the mixed bowl. This will be used to determine what cake the player made.
+let ovenBowl = {}
+//Table for math problems
+let mathProblems = {
+    Prob1: {math: "10 + 12", answer: 22},
+    Prob2: {math: "1 + 1", answer: 2},
+    Prob3: {math: "3 - 22", answer: -19},
+    Prob4: {math: "60 + 7", answer: 67},
+    Prob5: {math: "5 x 2 x 8", answer: 80},
+    Prob6: {math: "0 - 67", answer: -67},
+    Prob7: {math: "(3 x 20) - 10 - 14", answer: 36},
+    Prob8: {math: "20 + 100 x 80", answer: 8020},
+    Prob9: {math: "9 + 10", answer: 21},
+    Prob10: {math: "1 + 98", answer: 99},
+}
 
 // Run this function when dragging starts on an .item element.
 $(".item").on("dragstart", function () {
@@ -27,6 +44,12 @@ $("#target").on("dragleave", function () {
 // Run this function when an item is dropped on #target.
 // jQuery supplies event: information and controls for this drop.
 $("#target").on("drop", function (event) {
+
+    if (bowlStatus == "mixed"){
+        $("#bowlResult").text("You can't add that! The bowl is mixed!");
+        return;
+    }
+
     // Stop default actions such as opening a dropped image.
     event.preventDefault();
     // Remove the CSS class that supplies the drag highlight.
@@ -36,8 +59,17 @@ $("#target").on("drop", function (event) {
         return;
     }
     // Reads and catalogues the stored materials (edit later to properly store tags)
-    $("#result").text("You've added " + draggedId + " to the mix!");
+    $("#bowlResult").text("You've added " + draggedId + " to the bowl!");
+
+    if (bowlStatus = "empty") {
+        bowlStatus = "filled"
+    }
     
+    if (mixingbowl[draggedId]){
+        mixingbowl[draggedId] = mixingbowl[draggedId] + 1
+    } else {
+        mixingbowl[draggedId] = 1
+    }
 });
 
 // Clear the saved ID and highlight after a drop or canceled drag.
@@ -45,3 +77,57 @@ $(".item").on("dragend", function () {
     draggedId = "";
     $("#target").removeClass("drag-over");
 });
+
+
+//Used to empty the mixing bowl. If the bowl is empty, it gives a unique message. If the bowl is mixed, it destroys mixed materials.
+$("#EmptyButton").click(function(){
+    if (bowlStatus == "empty"){
+        $("#bowlResult").text("There is nothing to empty!");
+    }
+
+    if (bowlStatus == "filled"){
+        $("#bowlResult").text("The mixing bowl has been emptied!");
+        mixingbowl = {}
+    }
+
+    if (bowlStatus == "mixed"){
+        $("#bowlResult").text("You emptied your mixed ingredients!");
+        bowlStatus = "empty"
+        ovenBowl = {}
+    }
+})
+
+//Used to mix the bowl; if the bowl is already mixed or if its empty it prompts the user with unique text.
+$("#MixButton").click(function(){
+    if (bowlStatus == "empty"){
+        $("#bowlResult").text("The bowl is empty!");
+    }
+
+    if (bowlStatus == "mixed"){
+        $("#bowlResult").text("The bowl has already been mixed!");
+        mixingbowl = {}
+    }
+
+    if (bowlStatus == "filled"){
+        $("#bowlResult").text("The ingreidents have been mixed!");
+        bowlStatus = "mixed"
+        ovenBowl = mixingbowl
+        mixingbowl = {}
+    }
+})
+
+//Console Logger, should be used later on to display ingredients
+$("#Test").click(function(){
+    $("#bowlResult").text("Console logged!");
+    console.log(mixingbowl)
+})
+
+//Clickable oven. If the oven is clicked, it checks of the bowl is filled/empty, and gives the user a warning message before returning and ending the script. If the bowl is mixed, the text changes and the baking process begins.
+$("#oven").click(function(){
+    if (bowlStatus == "empty" || bowlStatus == "filled"){
+        $("#ovenResult").text("Add mixed ingredients to your bowl first!");
+        return;
+    }
+
+    $("#ovenResult").text("The oven started up!");
+})

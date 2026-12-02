@@ -28,7 +28,16 @@ p { line-height: 1.5; }
     padding: 30px 12px;
     border: 2px dashed #999;
     text-align: center;
-    background: #f7f7f5;
+    background: #b4e7ff;
+    cursor: grab;
+}
+
+#oven {
+    padding: 30px 12px;
+    border: 2px dashed #999;
+    text-align: center;
+    background: #fbd2a0;
+    cursor: pointer;
 }
 
 /* Highlight on pointer hover or when JavaScript adds the drag-over class. */
@@ -38,4 +47,5 @@ p { line-height: 1.5; }
     background: #deded8;
 }
 
-#result { min-height: 48px; }
+#bowlResult { min-height: 48px; }
+#ovenResult { min-height: 48px; }

@@ -139,11 +139,11 @@ $("#oven").click(function(){
         return;
     }
      if (prompt > mathProblems[radNum].answer){
-        $("#ovenResult").text("The cake is over baked!");
+        $("#ovenResult").text("You burnt it!");
         return;
     }
      if (prompt < mathProblems[radNum].answer){
-        $("#ovenResult").text("The cake is under baked!");
+        $("#ovenResult").text("It's F*^@*&$ raw!");
         return;
     }
 })

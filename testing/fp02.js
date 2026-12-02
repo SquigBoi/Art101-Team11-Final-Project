@@ -10,16 +10,16 @@ let bowlStatus = "empty"
 let ovenBowl = {}
 //Table for math problems
 let mathProblems = {
-    Prob1: {math: "10 + 12", answer: 22},
-    Prob2: {math: "1 + 1", answer: 2},
-    Prob3: {math: "3 - 22", answer: -19},
-    Prob4: {math: "60 + 7", answer: 67},
-    Prob5: {math: "5 x 2 x 8", answer: 80},
-    Prob6: {math: "0 - 67", answer: -67},
-    Prob7: {math: "(3 x 20) - 10 - 14", answer: 36},
-    Prob8: {math: "20 + 100 x 80", answer: 8020},
-    Prob9: {math: "9 + 10", answer: 21},
-    Prob10: {math: "1 + 98", answer: 99},
+    1: {m: "10 + 12", answer: 22},
+    2: {m: "1 + 1", answer: 2},
+    3: {m: "3 - 22", answer: -19},
+    4: {m: "60 + 7", answer: 67},
+    5: {m: "5 x 2 x 8", answer: 80},
+    6: {m: "0 - 67", answer: -67},
+    7: {m: "(3 x 20) - 10 - 14", answer: 36},
+    8: {m: "20 + 100 x 80", answer: 8020},
+    9: {m: "9 + 10", answer: 21},
+    10: {m: "1 + 98", answer: 99},
 }
 
 // Run this function when dragging starts on an .item element.
@@ -130,4 +130,20 @@ $("#oven").click(function(){
     }
 
     $("#ovenResult").text("The oven started up!");
+
+    let radNum = Math.floor(Math.random()*10)+1;
+    prompt(mathProblems[radNum].m)
+
+    if (prompt = mathProblems[radNum].answer){
+        $("#ovenResult").text("The cake is well baked!");
+        return;
+    }
+     if (prompt > mathProblems[radNum].answer){
+        $("#ovenResult").text("The cake is over baked!");
+        return;
+    }
+     if (prompt < mathProblems[radNum].answer){
+        $("#ovenResult").text("The cake is under baked!");
+        return;
+    }
 })

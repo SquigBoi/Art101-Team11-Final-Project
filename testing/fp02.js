@@ -71,9 +71,11 @@ $("#target").on("drop", function (event) {
         mixingbowl[draggedId] = 1
     }
 
+    $("#ingList").html("");
+
     for (let ingredient in mixingbowl) {
-        console.log('Item: ')
-    }
+    $("#ingList").append("<li>" + ingredient + ": " + mixingbowl[ingredient] + "</li>")
+}
 });
 
 // Clear the saved ID and highlight after a drop or canceled drag.
@@ -92,12 +94,14 @@ $("#EmptyButton").click(function(){
     if (bowlStatus == "filled"){
         $("#bowlResult").text("The mixing bowl has been emptied!");
         mixingbowl = {}
+        $("#ingList").html("");
     }
 
     if (bowlStatus == "mixed"){
         $("#bowlResult").text("You emptied your mixed ingredients!");
         bowlStatus = "empty"
         ovenBowl = {}
+        $("#ingList").html("");
     }
 })
 
@@ -133,21 +137,26 @@ $("#oven").click(function(){
         return;
     }
 
-    $("#ovenResult").text("The oven started up!");
-
     let radNum = Math.floor(Math.random()*10)+1;
-    prompt(mathProblems[radNum].m)
+    let prmpt = prompt(mathProblems[radNum].m)
 
-    if (prompt = mathProblems[radNum].answer){
-        $("#ovenResult").text("The cake is well baked!");
-        return;
-    }
-     if (prompt > mathProblems[radNum].answer){
-        $("#ovenResult").text("You burnt it!");
-        return;
-    }
-     if (prompt < mathProblems[radNum].answer){
-        $("#ovenResult").text("It's F*^@*&$ raw!");
-        return;
+    let promptAnswer = mathProblems[radNum].answer
+
+    if (prmpt == promptAnswer){
+        console.log("You did it!")
+    } else {
+        if (prmpt > promptAnswer) {
+            $("#ovenResult").text("It's burnt!!!");
+            return;
+        }
+
+        if (prmpt < promptAnswer) {
+            $("#ovenResult").text("It's fking raw!!!");
+            return;
+        }
+
+        else {
+            $("#ovenResult").text("WHAAAAAAAAAAAT?!")
+        }
     }
 })

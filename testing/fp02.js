@@ -1,4 +1,5 @@
 // Shared by the handlers; an empty string means no item is being dragged.
+$("#cakeResult").html("<img src = /testing/image-collection/cakes/basiccake.png>")
 let draggedId = "";
 // Change this ID to choose which item matches.
 let expectedItemId = "";
@@ -18,7 +19,7 @@ let mathProblems = {
     6: {m: "0 - 67", answer: -67},
     7: {m: "(3 x 20) - 10 - 14", answer: 36},
     8: {m: "20 + 100 x 80", answer: 8020},
-    9: {m: "9 + 10", answer: 21},
+    9: {m: "9 + 10", answer: 19},
     10: {m: "1 + 98", answer: 99},
 }
 
@@ -84,6 +85,21 @@ $(".item").on("dragend", function () {
     $("#target").removeClass("drag-over");
 });
 
+//Functions for cooking results
+
+function Perfect(){
+    console.log("The cake is perfect!")
+    $("#cakeResult").html("<img src = /testing/image-collection/cakes/basiccake.png>")
+}
+
+function Burnt(){
+    console.log("The cake is burnt...")
+}
+
+function Raw(){
+    console.log("The cake is raw...")
+}
+
 
 //Used to empty the mixing bowl. If the bowl is empty, it gives a unique message. If the bowl is mixed, it destroys mixed materials.
 $("#EmptyButton").click(function(){
@@ -144,19 +160,23 @@ $("#oven").click(function(){
 
     if (prmpt == promptAnswer){
         $("#ovenResult").text("It's perfect!");
+        Perfect();
     } else {
         if (prmpt > promptAnswer) {
             $("#ovenResult").text("It's burnt!!!");
+            Burnt();
             return;
         }
 
         if (prmpt < promptAnswer) {
-            $("#ovenResult").text("It's fking raw!!!");
+            $("#ovenResult").text("It's f****** raw!!!");
+            Raw();
             return;
         }
 
         else {
-            $("#ovenResult").text("WHAAAAAAAAAAAT?!")
+            $("#ovenResult").text("WHAAAAAAAAAAAT?!");
+            Raw();
         }
     }
 })

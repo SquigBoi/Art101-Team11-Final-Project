@@ -143,7 +143,7 @@ $("#oven").click(function(){
     let promptAnswer = mathProblems[radNum].answer
 
     if (prmpt == promptAnswer){
-        console.log("You did it!")
+        $("#ovenResult").text("It's perfect!");
     } else {
         if (prmpt > promptAnswer) {
             $("#ovenResult").text("It's burnt!!!");

@@ -20,6 +20,7 @@ p { line-height: 1.5; }
     font-size: 22px;
     cursor: grab;
     user-select: none;
+
 }
 
 .item:active { cursor: grabbing; }
@@ -49,3 +50,5 @@ p { line-height: 1.5; }
 
 #bowlResult { min-height: 48px; }
 #ovenResult { min-height: 48px; }
+
+

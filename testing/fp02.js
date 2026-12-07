@@ -1,14 +1,20 @@
 // Shared by the handlers; an empty string means no item is being dragged.
-$("#cakeResult").html("<img src = /testing/image-collection/cakes/basiccake.png>")
+//$("#cakeResult").html("<img src = 'image-collection/cakes/basiccake.png'></img>") Image setting code
+
+const recipeTable = { //Constance is a variable that cannot be changed. Using this so ingredient requirements cannot be altered.
+    cake1: ["1flour", "3sugar"],
+    cake2: ["3sugar"]
+}
+
 let draggedId = "";
 // Change this ID to choose which item matches.
 let expectedItemId = "";
 //keep track of the bowl's contents
-let mixingbowl = {}
+let mixingbowl = []
 //Keep track of the bowl statuses -> Empty, Filled, Mixed
 let bowlStatus = "empty"
 //This keeps track of the mixed bowl. This will be used to determine what cake the player made.
-let ovenBowl = {}
+let ovenBowl = []
 //Table for math problems
 let mathProblems = {
     1: {m: "10 + 12", answer: 22},
@@ -66,17 +72,13 @@ $("#target").on("drop", function (event) {
         bowlStatus = "filled"
     }
     
-    if (mixingbowl[draggedId]){
-        mixingbowl[draggedId] = mixingbowl[draggedId] + 1
+    if (mixingbowl.includes(draggedId)){
+        return;
     } else {
-        mixingbowl[draggedId] = 1
+        let ingText = draggedId.slice(1); // removes the first letter from the text
+        $("#ingList").append("<li>" + ingText + "</li>");
+        mixingbowl.push(draggedId)
     }
-
-    $("#ingList").html("");
-
-    for (let ingredient in mixingbowl) {
-    $("#ingList").append("<li>" + ingredient + ": " + mixingbowl[ingredient] + "</li>")
-}
 });
 
 // Clear the saved ID and highlight after a drop or canceled drag.
@@ -85,11 +87,32 @@ $(".item").on("dragend", function () {
     $("#target").removeClass("drag-over");
 });
 
+
+
 //Functions for cooking results
 
+
+function findMatchingRecipe(bowl, recipes) { //recieves ovenBowl, recipeTable and defines them as variables
+    for (const [name, recipe] of Object.entries(recipes)) { //Goes through recipeTable and finds the names of specific recipes, and gathers the entries, in this case ingredients inside of the object.
+        if (bowl.length === recipe.length && recipe.every(item => bowl.includes(item))) { //Checks required items inside bowl ((1flour, 3sugar) would be 2 items)
+            return name; //And also checks to see if every item required is inside of the bowl. Item is defined by "every" and it is checking by using the bowl line to the side of it
+        }
+    }
+    return null;
+}
+
 function Perfect(){
-    console.log("The cake is perfect!")
-    $("#cakeResult").html("<img src = /testing/image-collection/cakes/basiccake.png>")
+    console.log("The cake is perfect!");
+
+    const matchedRecipe = findMatchingRecipe(ovenBowl, recipeTable);
+
+    if (matchedRecipe) { //If the matched recipe was recieved, specifically the name of the recipe that was fired, produce results regarding recipe.
+        console.log(`${matchedRecipe} is perfect!`);
+        
+    } else {
+        console.log("Not quite right yet...");
+        //Assign random cake results
+    }
 }
 
 function Burnt(){
@@ -101,6 +124,11 @@ function Raw(){
 }
 
 
+
+
+
+
+
 //Used to empty the mixing bowl. If the bowl is empty, it gives a unique message. If the bowl is mixed, it destroys mixed materials.
 $("#EmptyButton").click(function(){
     if (bowlStatus == "empty"){
@@ -109,14 +137,14 @@ $("#EmptyButton").click(function(){
 
     if (bowlStatus == "filled"){
         $("#bowlResult").text("The mixing bowl has been emptied!");
-        mixingbowl = {}
+        mixingbowl = []
         $("#ingList").html("");
     }
 
     if (bowlStatus == "mixed"){
         $("#bowlResult").text("You emptied your mixed ingredients!");
         bowlStatus = "empty"
-        ovenBowl = {}
+        ovenBowl = []
         $("#ingList").html("");
     }
 })
@@ -129,14 +157,14 @@ $("#MixButton").click(function(){
 
     if (bowlStatus == "mixed"){
         $("#bowlResult").text("The bowl has already been mixed!");
-        mixingbowl = {}
+        mixingbowl = []
     }
 
     if (bowlStatus == "filled"){
         $("#bowlResult").text("The ingreidents have been mixed!");
         bowlStatus = "mixed"
         ovenBowl = mixingbowl
-        mixingbowl = {}
+        mixingbowl = []
     }
 })
 
@@ -180,3 +208,4 @@ $("#oven").click(function(){
         }
     }
 })
+

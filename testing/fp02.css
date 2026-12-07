@@ -49,3 +49,8 @@ p { line-height: 1.5; }
 
 #bowlResult { min-height: 48px; }
 #ovenResult { min-height: 48px; }
+
+#cakeResult {
+    width: 20%;
+    height: 20%;
+}

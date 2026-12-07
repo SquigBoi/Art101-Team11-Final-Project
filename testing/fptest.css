@@ -1,0 +1,43 @@
+body {
+    margin: 24px;
+    font-family: Arial, sans-serif;
+    color: #333;
+    background: rgb(255, 236, 141);
+}
+
+p { line-height: 1.5; }
+
+#items { display: flex; gap: 16px; margin: 24px 0; }
+
+.item {
+    width: 64px;
+    height: 64px;
+    display: flex;
+    justify-content: center;
+    cursor: grab;
+    user-select: none;
+
+}
+
+.item:active { cursor: grabbing; }
+
+#target {
+    width: 150px;
+    display: flex;
+    padding: 30px 300px;
+    justify-content: center;
+}
+
+#oven {
+    width: 150px;
+    display: flex;
+    padding: 30px 300px;
+    justify-content: center;
+    cursor: pointer;
+}
+
+
+#bowlResult { min-height: 48px; }
+#ovenResult { min-height: 48px; }
+
+

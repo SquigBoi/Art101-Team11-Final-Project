@@ -10,11 +10,10 @@ p { line-height: 1.5; }
 #items { display: flex; gap: 16px; margin: 24px 0; }
 
 .item {
-    width: 64px;
-    height: 64px;
+    width: 90px;
+    height: 60px;
     display: flex;
     justify-content: center;
-    align-items: center;
     border: 1px solid #777;
     background: #e7e7e3;
     font-size: 22px;
@@ -25,19 +24,19 @@ p { line-height: 1.5; }
 .item:active { cursor: grabbing; }
 
 #target {
-    padding: 30px 12px;
-    border: 2px dashed #999;
+    width: 800px;
+    height: 320px;
+    display: flex;
     text-align: center;
-    background: #b4e7ff;
     cursor: grab;
 }
 
 #oven {
-    padding: 30px 12px;
-    border: 2px dashed #999;
+    width: 600px;
+    height: 600px;
+    display: flex;
     text-align: center;
-    background: #fbd2a0;
-    cursor: pointer;
+    cursor: grab;
 }
 
 /* Highlight on pointer hover or when JavaScript adds the drag-over class. */

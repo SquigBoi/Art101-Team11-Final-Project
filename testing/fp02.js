@@ -3,8 +3,17 @@
 //$("#cakeResult").html("<img src = 'image-collection/cakes/basiccake.png'></img>") Image setting code
 
 const recipeTable = { //Constance is a variable that cannot be changed. Using this so ingredient requirements cannot be altered.
-    cake1: ["flour", "sugar"],
-    cake2: ["sugar"]
+    basiccake: ["flour", "milk", "sugar", "egg"],
+    charredcake: ["flour", "sugar", "egg", "milk"],
+    drycake: ["flour", "sugar"],
+    rawcake: ["flour", "egg", "butter"],
+    weirdcake: ["flour", "milk", "sugar", "toothpaste", "egg", "shoelace", "ketchup", "butter", "flower"],
+    flowercake: ["sugar", "butter", "flower"],
+    ketchupcake: ["flour", "milk", "ketchup"],
+    blueshoelacecake: ["flour", "milk", "eggs", "toothpaste"],
+    whiteshoelacecake: ["flour", "milk", "sugar", "eggs"],
+    toothpastecake: ["flour", "sugar", "toothpaste", "egg"],
+    fancycake: ["flour", "sugar", "egg",]
 }
 
 // Sets up variables to for image swapping
@@ -35,13 +44,31 @@ let mathProblems = {
 };
 
 let cakeImgs = { //Change these placeholders. cake1 and cake2 are placeholder names and SHOULD be changed to cake names.
-    "cake1": "image-collection/fp-flour.png",
-    "cake2": "image-collection/fp-flower.png"
+    "basiccake": "image-collection/cakes/basiccake.png",
+    "charredcake": "image-collection/cakes/charredcake.png",
+    "drycake": "image-collection/cakes/drycake.png",
+    "rawcake": "image-collection/cakes/fprawcake.png",
+    "weirdcake": "image-collection/cakes/fpautocake.png",
+    "flowercake": "image-collection/cakes/fpflowercake.png",
+    "ketchupcake": "image-collection/cakes/fpketchupcake.png",
+    "blueshoelacecake": "image-collection/cakes/fpshoelacecakeblue.png",
+    "whiteshoelacecake": "image-collection/cakes/fpshoelacecakewhite.png",
+    "toothpastecake": "image-collection/cakes/fptoothpastecake.png",
+    "fancycake": "image-collection/cakes/welcomecake.png"
 }
 
 let cakeInfo = { //Add cake info here. This will show up as text on the bottom of the page.
-    "cake1": "It's a flour cake! Wow!",
-    "cake2": "It's a flour and sugar cake!"
+    "basiccake": "Yay, you baked a pretty cake!",
+    "charredcake": "You messed up the cake! It's burnt >:(",
+    "drycake": "Your cake is very dry... it's dessert, not desert!",
+    "rawcake": "This cake is raw! Blegh!",
+    "weirdcake": "Woah.... it's rainbow...",
+    "flowercake": "It's so pretty! But did we mean to put in flour?",
+    "ketchupcake": "Interesting... mustard is better than ketchup and this isn't a hotdog.",
+    "blueshoelacecake": "Can I have toothpaste covered shoelaces with a side of cake?",
+    "whiteshoelacecake": "I hope you don't have a hard time digesting this shoelace cake!",
+    "toothpastecake": "I wonder if dentists approve of this.",
+    "fancycake": "Wow, you really went all out, didn't you! Congrats, you baked a fancy cake. Want a medal?"
 }
 
 // Keeps track of if the game has ended. If it has, the user must restart.

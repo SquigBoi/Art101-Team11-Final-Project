@@ -69,6 +69,7 @@ $("#target").on("drop", function (event) {
     $("#bowlResult").text("You've added " + draggedId + " to the bowl!");
 
     if (bowlStatus = "empty") {
+        $("#target").html("<img src = 'image-collection/pf-bowl-full.png'></img>")
         bowlStatus = "filled"
     }
     

@@ -225,7 +225,7 @@ $("#MixButton").click(function(){
     }
 
     if (bowlStatus == "filled"){
-        $("#bowlResult").text("The ingreidents have been mixed!");
+        $("#bowlResult").text("The ingredients have been mixed!");
           $("#mixingBowl").html("<img src = 'image-collection/fp-bowl-empty.png'></img>");
         bowlStatus = "mixed";
         ovenBowl = mixingbowl;

@@ -6,6 +6,10 @@ const recipeTable = { //Constance is a variable that cannot be changed. Using th
     cake2: ["3sugar"]
 }
 
+// Sets up variables to for image swapping
+let bowlfullornot = false;
+let ovenonornot = false;
+
 let draggedId = "";
 // Change this ID to choose which item matches.
 let expectedItemId = "";
@@ -51,6 +55,10 @@ $("#target").on("dragleave", function () {
 // Run this function when an item is dropped on #target.
 // jQuery supplies event: information and controls for this drop.
 $("#target").on("drop", function (event) {
+
+    if (bowlfullornot == false){
+        document.getElementById("bowlimage").src = "image-collection/fp-bowl-full.png";
+    };
 
     if (bowlStatus == "mixed"){
         $("#bowlResult").text("You can't add that! The bowl is mixed!");
@@ -132,6 +140,11 @@ function Raw(){
 
 //Used to empty the mixing bowl. If the bowl is empty, it gives a unique message. If the bowl is mixed, it destroys mixed materials.
 $("#EmptyButton").click(function(){
+   
+    if (bowlfullornot == false){
+        document.getElementById("bowlimage").src = "image-collection/fp-bowl-empty.png";
+    };
+
     if (bowlStatus == "empty"){
         $("#bowlResult").text("There is nothing to empty!");
     }

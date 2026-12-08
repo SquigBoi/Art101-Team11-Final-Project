@@ -2,7 +2,7 @@ body {
     margin: 24px;
     font-family: Arial, sans-serif;
     color: #333;
-    background: rgb(255, 236, 141);
+    background: rgb(202, 255, 174);
 }
 
 p { line-height: 1.5; }
@@ -21,7 +21,7 @@ p { line-height: 1.5; }
 
 .item:active { cursor: grabbing; }
 
-#target {
+#mixingBowl {
     width: 150px;
     display: flex;
     padding: 30px 300px;

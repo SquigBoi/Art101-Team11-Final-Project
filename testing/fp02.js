@@ -6,6 +6,10 @@ const recipeTable = { //Constance is a variable that cannot be changed. Using th
     cake2: ["sugar"]
 }
 
+// Sets up variables to for image swapping
+let bowlfullornot = false;
+let ovenonornot = false;
+
 let draggedId = "";
 // Change this ID to choose which item matches.
 let expectedItemId = "";
@@ -49,21 +53,21 @@ $(".item").on("dragstart", function () {
 });
 
 // While an item is over the target, jQuery passes in the event details.
-$("#target").on("dragover", function (event) {
+$("#mixingBowl").on("dragover", function (event) {
     // Cancel the browser's default refusal to accept a drop.
     event.preventDefault();
     // Add the CSS class that highlights the target.
-    $("#target").addClass("drag-over");
+    $("#mixingBowl").addClass("drag-over");
 });
 
 // Clear the drag highlight when the item leaves the target.
-$("#target").on("dragleave", function () {
-    $("#target").removeClass("drag-over");
+$("#mixingBowl").on("dragleave", function () {
+    $("#mixingBowl").removeClass("drag-over");
 });
 
-// Run this function when an item is dropped on #target.
+// Run this function when an item is dropped on #mixingBowl.
 // jQuery supplies event: information and controls for this drop.
-$("#target").on("drop", function (event) {
+$("#mixingBowl").on("drop", function (event) {
     if (gameEnded == true){
         $("#bowlResult").text("Restart the game!"); return
     }
@@ -72,6 +76,8 @@ $("#target").on("drop", function (event) {
         $("#bowlResult").text("You can't add that! The bowl is mixed!");
         return;
     }
+
+    $("#mixingBowl").html("<img src = 'image-collection/fp-bowl-full.png'></img>");
 
     // Stop default actions such as opening a dropped image.
     event.preventDefault();
@@ -158,13 +164,15 @@ $("#EmptyButton").click(function(){
     if (bowlStatus == "filled"){
         $("#bowlResult").text("The mixing bowl has been emptied!");
         $("#target").html("<img src = 'image-collection/fp-bowl-empty.png'></img>");
-        mixingbowl = []
+        $("#mixingBowl").html("<img src = 'image-collection/fp-bowl-empty.png'></img>");
+        bowlStatus = "empty";
+        mixingbowl = [];
         $("#ingList").html("");
     }
 
     if (bowlStatus == "mixed"){
         $("#bowlResult").text("You emptied your mixed ingredients!");
-        $("#target").html("<img src = 'image-collection/fp-bowl-empty.png'></img>");
+        $("#mixingBowl").html("<img src = 'image-collection/fp-bowl-empty.png'></img>");
         bowlStatus = "empty"
         ovenBowl = []
         $("#ingList").html("");
@@ -179,6 +187,7 @@ $("#MixButton").click(function(){
 
     if (bowlStatus == "empty"){
         $("#bowlResult").text("The bowl is empty!");
+        return;
     }
 
     if (bowlStatus == "mixed"){
@@ -188,25 +197,29 @@ $("#MixButton").click(function(){
 
     if (bowlStatus == "filled"){
         $("#bowlResult").text("The ingreidents have been mixed!");
-        bowlStatus = "mixed"
-        ovenBowl = mixingbowl
-        mixingbowl = []
+          $("#mixingBowl").html("<img src = 'image-collection/fp-bowl-empty.png'></img>");
+        bowlStatus = "mixed";
+        ovenBowl = mixingbowl;
+        mixingbowl = [];
+        
+        $("#oven").html("<img src = 'image-collection/fpovenfull.png'></img>");
     }
 })
 
 $("#Restart").click(function(){
     ovenBowl = [];
     mixingbowl = [];
-    bowlStatus = "empty"
+    bowlStatus = "empty";
     gameEnded = false;
 
-    $("#cakeResult").html()
+    $("#cakeResult").html("")
     $("#cakeInfo").text("")
 
-    $("#target").html("<img src = 'image-collection/fp-bowl-empty.png'></img>");
-    $("ovenResult").text("Click on the oven to bake your mixed bowl!");
+    $("#mixingBowl").html("<img src = 'image-collection/fp-bowl-empty.png'></img>");
+    $("#ovenResult").html("Click on the oven to bake your mixed bowl!");
     $("#bowlResult").text("Place some ingredients in the bowl!");
     $("#ingList").text("");
+    $("#oven").html("<img src = 'image-collection/fpovenempty.png'></img>");
     console.log("Restart!")
 })
 

@@ -185,6 +185,7 @@ $("#Test").click(function(){
 
 //Clickable oven. If the oven is clicked, it checks of the bowl is filled/empty, and gives the user a warning message before returning and ending the script. If the bowl is mixed, the text changes and the baking process begins.
 $("#oven").click(function(){
+
     if (bowlStatus == "empty" || bowlStatus == "filled"){
         $("#ovenResult").text("Add mixed ingredients to your bowl first!");
         return;
@@ -196,22 +197,26 @@ $("#oven").click(function(){
     let promptAnswer = mathProblems[radNum].answer
 
     if (prmpt == promptAnswer){
+        document.getElementById("bowlimage").src= "image-collection/fp-bowl-empty.png";
         $("#ovenResult").text("It's perfect!");
         Perfect();
     } else {
         if (prmpt > promptAnswer) {
+            document.getElementById("bowlimage").src= "image-collection/fp-bowl-empty.png";
             $("#ovenResult").text("It's burnt!!!");
             Burnt();
             return;
         }
 
         if (prmpt < promptAnswer) {
+            document.getElementById("bowlimage").src= "image-collection/fp-bowl-empty.png";
             $("#ovenResult").text("It's f****** raw!!!");
             Raw();
             return;
         }
 
         else {
+            document.getElementById("bowlimage").src= "image-collection/fp-bowl-empty.png";
             $("#ovenResult").text("WHAAAAAAAAAAAT?!");
             Raw();
         }

@@ -10,8 +10,8 @@ const recipeTable = { //Constance is a variable that cannot be changed. Using th
     weirdcake: ["flour", "milk", "sugar", "toothpaste", "egg", "shoelace", "ketchup", "butter", "flower"],
     flowercake: ["sugar", "butter", "flower"],
     ketchupcake: ["flour", "milk", "ketchup"],
-    blueshoelacecake: ["flour", "milk", "eggs", "toothpaste"],
-    whiteshoelacecake: ["flour", "milk", "sugar", "eggs"],
+    blueshoelacecake: ["flour", "milk", "egg", "toothpaste"],
+    whiteshoelacecake: ["flour", "milk", "sugar", "egg"],
     toothpastecake: ["flour", "sugar", "toothpaste", "egg"],
     fancycake: ["flour", "sugar", "egg"]
 }

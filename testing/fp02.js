@@ -7,13 +7,13 @@ const recipeTable = { //Constance is a variable that cannot be changed. Using th
     charredcake: ["flour", "sugar", "egg", "milk"],
     drycake: ["flour", "sugar"],
     rawcake: ["flour", "egg", "butter"],
-    weirdcake: ["flour", "milk", "sugar", "toothpaste", "egg", "shoelace", "ketchup", "butter", "flower"],
-    flowercake: ["sugar", "butter", "flower"],
+    weirdcake: ["flour", "milk", "sugar", "toothpaste", "egg", "salt", "shoelace", "ketchup", "butter", "flower"],
+    flowercake: ["sugar", "butter", "salt", "flower"],
     ketchupcake: ["flour", "milk", "ketchup"],
     blueshoelacecake: ["flour", "milk", "egg", "toothpaste"],
     whiteshoelacecake: ["flour", "milk", "sugar", "egg"],
     toothpastecake: ["flour", "sugar", "toothpaste", "egg"],
-    fancycake: ["flour", "sugar", "egg"]
+    fancycake: ["flour", "sugar", "salt", "egg"]
 }
 
 // Sets up variables to for image swapping

@@ -1,3 +1,4 @@
+
 // Shared by the handlers; an empty string means no item is being dragged.
 //$("#cakeResult").html("<img src = 'image-collection/cakes/basiccake.png'></img>") Image setting code
 

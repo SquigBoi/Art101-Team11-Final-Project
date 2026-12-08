@@ -4,7 +4,7 @@
 
 const recipeTable = { //Constance is a variable that cannot be changed. Using this so ingredient requirements cannot be altered.
     basiccake: ["flour", "milk", "sugar", "egg"],
-    charredcake: ["flour", "sugar", "egg", "milk"],
+    //charredcake: ["flour", "sugar", "egg", "milk"],
     drycake: ["flour", "sugar"],
     //rawcake: ["flour", "egg", "butter"],
     //weirdcake: ["flour", "milk", "sugar", "toothpaste", "egg", "salt", "shoelace", "ketchup", "butter", "flower"],

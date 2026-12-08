@@ -2,8 +2,8 @@
 //$("#cakeResult").html("<img src = 'image-collection/cakes/basiccake.png'></img>") Image setting code
 
 const recipeTable = { //Constance is a variable that cannot be changed. Using this so ingredient requirements cannot be altered.
-    cake1: ["1flour", "3sugar"],
-    cake2: ["3sugar"]
+    cake1: ["flour", "sugar"],
+    cake2: ["sugar"]
 }
 
 let draggedId = "";
@@ -27,7 +27,20 @@ let mathProblems = {
     8: {m: "20 + 100 x 80", answer: 8020},
     9: {m: "9 + 10", answer: 19},
     10: {m: "1 + 98", answer: 99},
+};
+
+let cakeImgs = { //Change these placeholders. cake1 and cake2 are placeholder names and SHOULD be changed to cake names.
+    "cake1": "image-collection/fp-flour.png",
+    "cake2": "image-collection/fp-flower.png"
 }
+
+let cakeInfo = { //Add cake info here. This will show up as text on the bottom of the page.
+    "cake1": "It's a flour cake! Wow!",
+    "cake2": "It's a flour and sugar cake!"
+}
+
+// Keeps track of if the game has ended. If it has, the user must restart.
+let gameEnded = false;
 
 // Run this function when dragging starts on an .item element.
 $(".item").on("dragstart", function () {
@@ -51,6 +64,9 @@ $("#target").on("dragleave", function () {
 // Run this function when an item is dropped on #target.
 // jQuery supplies event: information and controls for this drop.
 $("#target").on("drop", function (event) {
+    if (gameEnded == true){
+        $("#bowlResult").text("Restart the game!"); return
+    }
 
     if (bowlStatus == "mixed"){
         $("#bowlResult").text("You can't add that! The bowl is mixed!");
@@ -76,8 +92,7 @@ $("#target").on("drop", function (event) {
     if (mixingbowl.includes(draggedId)){
         return;
     } else {
-        let ingText = draggedId.slice(1); // removes the first letter from the text
-        $("#ingList").append("<li>" + ingText + "</li>");
+        $("#ingList").append("<li>" + draggedId + "</li>");
         mixingbowl.push(draggedId)
     }
 });
@@ -109,41 +124,47 @@ function Perfect(){
 
     if (matchedRecipe) { //If the matched recipe was recieved, specifically the name of the recipe that was fired, produce results regarding recipe.
         console.log(`${matchedRecipe} is perfect!`);
-        
+        $("#cakeResult").html(`<img src="${cakeImgs[matchedRecipe]}">`); // Assigns cake image based on cakeImgs{}
+        $("#cakeInfo").text(cakeInfo[matchedRecipe]);
+
+        gameEnded = true
     } else {
         console.log("Not quite right yet...");
         //Assign random cake results
+        gameEnded = true
     }
 }
 
 function Burnt(){
     console.log("The cake is burnt...")
+    gameEnded = true
 }
 
 function Raw(){
     console.log("The cake is raw...")
+    gameEnded = true
 }
-
-
-
-
-
-
 
 //Used to empty the mixing bowl. If the bowl is empty, it gives a unique message. If the bowl is mixed, it destroys mixed materials.
 $("#EmptyButton").click(function(){
+    if (gameEnded == true){
+        $("#bowlResult").text("Restart the game!"); return
+    }
+
     if (bowlStatus == "empty"){
         $("#bowlResult").text("There is nothing to empty!");
     }
 
     if (bowlStatus == "filled"){
         $("#bowlResult").text("The mixing bowl has been emptied!");
+        $("#target").html("<img src = 'image-collection/fp-bowl-empty.png'></img>");
         mixingbowl = []
         $("#ingList").html("");
     }
 
     if (bowlStatus == "mixed"){
         $("#bowlResult").text("You emptied your mixed ingredients!");
+        $("#target").html("<img src = 'image-collection/fp-bowl-empty.png'></img>");
         bowlStatus = "empty"
         ovenBowl = []
         $("#ingList").html("");
@@ -152,6 +173,10 @@ $("#EmptyButton").click(function(){
 
 //Used to mix the bowl; if the bowl is already mixed or if its empty it prompts the user with unique text.
 $("#MixButton").click(function(){
+    if (gameEnded == true){
+        $("#bowlResult").text("Restart the game!"); return
+    }
+
     if (bowlStatus == "empty"){
         $("#bowlResult").text("The bowl is empty!");
     }
@@ -169,14 +194,28 @@ $("#MixButton").click(function(){
     }
 })
 
-//Console Logger, should be used later on to display ingredients
-$("#Test").click(function(){
-    $("#bowlResult").text("Console logged!");
-    console.log(mixingbowl)
+$("#Restart").click(function(){
+    ovenBowl = [];
+    mixingbowl = [];
+    bowlStatus = "empty"
+    gameEnded = false;
+
+    $("#cakeResult").html()
+    $("#cakeInfo").text("")
+
+    $("#target").html("<img src = 'image-collection/fp-bowl-empty.png'></img>");
+    $("ovenResult").text("Click on the oven to bake your mixed bowl!");
+    $("#bowlResult").text("Place some ingredients in the bowl!");
+    $("#ingList").text("");
+    console.log("Restart!")
 })
 
 //Clickable oven. If the oven is clicked, it checks of the bowl is filled/empty, and gives the user a warning message before returning and ending the script. If the bowl is mixed, the text changes and the baking process begins.
 $("#oven").click(function(){
+    if (gameEnded == true){
+        $("#ovenResult").text("Restart the game!"); return
+    }
+
     if (bowlStatus == "empty" || bowlStatus == "filled"){
         $("#ovenResult").text("Add mixed ingredients to your bowl first!");
         return;

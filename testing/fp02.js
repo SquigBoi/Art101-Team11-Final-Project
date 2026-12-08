@@ -56,9 +56,7 @@ $("#target").on("dragleave", function () {
 // jQuery supplies event: information and controls for this drop.
 $("#target").on("drop", function (event) {
 
-    if (bowlfullornot == false){
-        document.getElementById("bowlimage").src = "image-collection/fp-bowl-full.png";
-    };
+    document.getElementById("bowlimage").src = "image-collection/fp-bowl-full.png";
 
     if (bowlStatus == "mixed"){
         $("#bowlResult").text("You can't add that! The bowl is mixed!");
@@ -77,7 +75,6 @@ $("#target").on("drop", function (event) {
     $("#bowlResult").text("You've added " + draggedId + " to the bowl!");
 
     if (bowlStatus = "empty") {
-        $("#target").html("<img src = 'image-collection/pf-bowl-full.png'></img>")
         bowlStatus = "filled"
     }
     
@@ -141,9 +138,7 @@ function Raw(){
 //Used to empty the mixing bowl. If the bowl is empty, it gives a unique message. If the bowl is mixed, it destroys mixed materials.
 $("#EmptyButton").click(function(){
    
-    if (bowlfullornot == false){
-        document.getElementById("bowlimage").src = "image-collection/fp-bowl-empty.png";
-    };
+    document.getElementById("bowlimage").src = "image-collection/fp-bowl-empty.png";
 
     if (bowlStatus == "empty"){
         $("#bowlResult").text("There is nothing to empty!");

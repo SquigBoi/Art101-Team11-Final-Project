@@ -13,7 +13,7 @@ const recipeTable = { //Constance is a variable that cannot be changed. Using th
     blueshoelacecake: ["flour", "milk", "eggs", "toothpaste"],
     whiteshoelacecake: ["flour", "milk", "sugar", "eggs"],
     toothpastecake: ["flour", "sugar", "toothpaste", "egg"],
-    fancycake: ["flour", "sugar", "egg",]
+    fancycake: ["flour", "sugar", "egg"]
 }
 
 // Sets up variables to for image swapping
@@ -59,15 +59,15 @@ let cakeImgs = { //Change these placeholders. cake1 and cake2 are placeholder na
 
 let cakeInfo = { //Add cake info here. This will show up as text on the bottom of the page.
     "basiccake": "Yay, you baked a pretty cake!",
-    "charredcake": "You messed up the cake! It's burnt >:(",
-    "drycake": "Your cake is very dry... it's dessert, not desert!",
+    "charredcake": "You messed up the cake! It's burnt and charred >:(",
+    "drycake": "A dry cake...? It's dessert, not desert!",
     "rawcake": "This cake is raw! Blegh!",
-    "weirdcake": "Woah.... it's rainbow...",
-    "flowercake": "It's so pretty! But did we mean to put in flour?",
-    "ketchupcake": "Interesting... mustard is better than ketchup and this isn't a hotdog.",
+    "weirdcake": "Woah.... it's rainbow and weird...",
+    "flowercake": "It's a pretty flower cake! But did we mean to put in flour?",
+    "ketchupcake": "Interesting... A ketchup cake... Mustard is better than ketchup and this isn't a hotdog.",
     "blueshoelacecake": "Can I have toothpaste covered shoelaces with a side of cake?",
     "whiteshoelacecake": "I hope you don't have a hard time digesting this shoelace cake!",
-    "toothpastecake": "I wonder if dentists approve of this.",
+    "toothpastecake": "A toothpaste cake? I wonder if dentists approve of this.",
     "fancycake": "Wow, you really went all out, didn't you! Congrats, you baked a fancy cake. Want a medal?"
 }
 

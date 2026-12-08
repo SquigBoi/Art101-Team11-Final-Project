@@ -82,7 +82,7 @@ $("#mixingBowl").on("drop", function (event) {
     // Stop default actions such as opening a dropped image.
     event.preventDefault();
     // Remove the CSS class that supplies the drag highlight.
-    $("#target").removeClass("drag-over");
+    $("#mixingBowl").removeClass("drag-over");
     // Ignore drops that did not start on an .item element.
     if (draggedId == "") {
         return;
@@ -91,7 +91,6 @@ $("#mixingBowl").on("drop", function (event) {
     $("#bowlResult").text("You've added " + draggedId + " to the bowl!");
 
     if (bowlStatus = "empty") {
-        $("#target").html("<img src = 'image-collection/pf-bowl-full.png'></img>")
         bowlStatus = "filled"
     }
     
@@ -106,7 +105,7 @@ $("#mixingBowl").on("drop", function (event) {
 // Clear the saved ID and highlight after a drop or canceled drag.
 $(".item").on("dragend", function () {
     draggedId = "";
-    $("#target").removeClass("drag-over");
+    $("#mixingBowl").removeClass("drag-over");
 });
 
 
@@ -124,6 +123,7 @@ function findMatchingRecipe(bowl, recipes) { //recieves ovenBowl, recipeTable an
 }
 
 function Perfect(){
+    $("#oven").html("<img src = 'image-collection/fpovenempty.png'></img>");
     console.log("The cake is perfect!");
 
     const matchedRecipe = findMatchingRecipe(ovenBowl, recipeTable);
@@ -142,11 +142,13 @@ function Perfect(){
 }
 
 function Burnt(){
+    $("#oven").html("<img src = 'image-collection/fpovenempty.png'></img>");
     console.log("The cake is burnt...")
     gameEnded = true
 }
 
 function Raw(){
+    $("#oven").html("<img src = 'image-collection/fpovenempty.png'></img>");
     console.log("The cake is raw...")
     gameEnded = true
 }
@@ -163,7 +165,6 @@ $("#EmptyButton").click(function(){
 
     if (bowlStatus == "filled"){
         $("#bowlResult").text("The mixing bowl has been emptied!");
-        $("#target").html("<img src = 'image-collection/fp-bowl-empty.png'></img>");
         $("#mixingBowl").html("<img src = 'image-collection/fp-bowl-empty.png'></img>");
         bowlStatus = "empty";
         mixingbowl = [];

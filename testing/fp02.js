@@ -4,16 +4,20 @@
 
 const recipeTable = { //Constance is a variable that cannot be changed. Using this so ingredient requirements cannot be altered.
     basiccake: ["flour", "milk", "sugar", "egg"],
-    charredcake: ["flour", "sugar", "egg", "milk"],
+    //charredcake: ["flour", "sugar", "egg", "milk"],
     drycake: ["flour", "sugar"],
-    rawcake: ["flour", "egg", "butter"],
-    weirdcake: ["flour", "milk", "sugar", "toothpaste", "egg", "salt", "shoelace", "ketchup", "butter", "flower"],
+    //rawcake: ["flour", "egg", "butter"],
+    //weirdcake: ["flour", "milk", "sugar", "toothpaste", "egg", "salt", "shoelace", "ketchup", "butter", "flower"],
     flowercake: ["sugar", "butter", "salt", "flower"],
     ketchupcake: ["flour", "milk", "ketchup"],
-    blueshoelacecake: ["flour", "milk", "egg", "toothpaste"],
-    whiteshoelacecake: ["flour", "milk", "sugar", "egg"],
+    blueshoelacecake: ["flour", "milk", "toothpaste", "shoelace"],
+    whiteshoelacecake: ["shoelace", "milk", "sugar", "egg"],
     toothpastecake: ["flour", "sugar", "toothpaste", "egg"],
-    fancycake: ["flour", "sugar", "salt", "egg"]
+    fancycake: ["flour", "sugar", "salt", "egg"],
+    chicken: ["egg"],
+    wither: ["flower"],
+    glorp: ["toothpaste","ketchup","butter"],
+    castle: ["toothpaste","shoelace","butter"]
 }
 
 // Sets up variables to for image swapping
@@ -45,16 +49,20 @@ let mathProblems = {
 
 let cakeImgs = { //Change these placeholders. cake1 and cake2 are placeholder names and SHOULD be changed to cake names.
     "basiccake": "image-collection/cakes/basiccake.png",
-    "charredcake": "image-collection/cakes/charredcake.png",
+    //"charredcake": "image-collection/cakes/charredcake.png",
     "drycake": "image-collection/cakes/drycake.png",
-    "rawcake": "image-collection/cakes/fprawcake.png",
-    "weirdcake": "image-collection/cakes/fpautocake.png",
+    //"rawcake": "image-collection/cakes/fprawcake.png",
+    //"weirdcake": "image-collection/cakes/fpautocake.png",
     "flowercake": "image-collection/cakes/fpflowercake.png",
     "ketchupcake": "image-collection/cakes/fpketchupcake.png",
     "blueshoelacecake": "image-collection/cakes/fpshoelacecakeblue.png",
     "whiteshoelacecake": "image-collection/cakes/fpshoelacecakewhite.png",
     "toothpastecake": "image-collection/cakes/fptoothpastecake.png",
-    "fancycake": "image-collection/cakes/welcomecake.png"
+    "fancycake": "image-collection/cakes/welcomecake.png",
+    "chicken": "image-collection/cakes/Chicken.png",
+    "wither": "image-collection/cakes/wither.png",
+    "glorp": "image-collection/cakes/glorp.png",
+    "castle": "image-collection/cakes/castle.png",
 }
 
 let cakeInfo = { //Add cake info here. This will show up as text on the bottom of the page.
@@ -68,7 +76,11 @@ let cakeInfo = { //Add cake info here. This will show up as text on the bottom o
     "blueshoelacecake": "Can I have toothpaste covered shoelaces with a side of cake?",
     "whiteshoelacecake": "I hope you don't have a hard time digesting this shoelace cake!",
     "toothpastecake": "A toothpaste cake? I wonder if dentists approve of this.",
-    "fancycake": "Wow, you really went all out, didn't you! Congrats, you baked a fancy cake. Want a medal?"
+    "fancycake": "Wow, you really went all out, didn't you! Congrats, you baked a fancy cake. Want a medal?",
+    "chicken": "No no it's the chicken is a cake! It was a mixed ingredient and went into the oven, it HAS to be cake...right?",
+    "wither": "My favorite flower, you burnt it :(",
+    "glorp": "OH MY GOSH IT'S ALIVE HURRY UP AND RESTART THE GAME! HURRY UP!! WHAT IS WRONG WITH YOU???",
+    "castle": "The castle cake even came with its own flag! Doesn't look very appetizing though, bad job baker."
 }
 
 // Keeps track of if the game has ended. If it has, the user must restart.
@@ -165,19 +177,25 @@ function Perfect(){
     } else {
         console.log("Not quite right yet...");
         //Assign random cake results
+
+        $("#cakeResult").html("<img src = 'image-collection/cakes/fpautocake.png'></img>");
+        $("#cakeInfo").text("So right underneath the ingredients, there are recipes you can follow! Let's do that next time m'kay?");
         gameEnded = true
     }
 }
 
 function Burnt(){
     $("#oven").html("<img src = 'image-collection/fpovenempty.png'></img>");
-    console.log("The cake is burnt...")
+
+    $("#cakeResult").html("<img src = 'image-collection/cakes/charredcake.png'></img>");
+    $("#cakeInfo").text("You messed up the cake! It's burnt and charred >:(");
     gameEnded = true
 }
 
 function Raw(){
     $("#oven").html("<img src = 'image-collection/fpovenempty.png'></img>");
-    console.log("The cake is raw...")
+    $("#cakeResult").html("<img src = 'image-collection/cakes/fprawcake.png'></img>");
+    $("#cakeInfo").text("This cake is raw! Blegh!");
     gameEnded = true
 }
 
